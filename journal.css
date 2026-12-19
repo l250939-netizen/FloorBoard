@@ -1,0 +1,53 @@
+.jr{display:grid;grid-template-columns:clamp(264px,26%,312px) minmax(0,1fr);background:var(--surface);color:var(--ink);height:calc(100dvh - 100px);min-height:360px;position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;container-type:inline-size}
+.jr .jr-list,.jr .jr-paper{overflow:auto;min-width:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.jr .jr-list{padding:20px 14px;background:var(--canvas);border-right:1px solid var(--line)}
+.jr .jr-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.jr h1{font-size:23px;margin:0 auto 0 0}
+.jr h2{font:normal 28px/1.28 Georgia,serif}
+.jr h3{font-size:13px;margin:22px 4px 6px;letter-spacing:0;color:var(--muted);font-weight:600}
+.jr .jr-list input,.jr .jr-list select{font-size:14px}
+.jr .jr-list details,.jr .jr-sheet details{padding:9px 2px;margin:9px 0;border-block:1px solid var(--line)}
+.jr .jr-list section{margin:10px 0}
+.jr summary{font-size:14px;color:var(--ink)}
+.jr label{font-size:13px;text-transform:capitalize}
+.jr button,.jr .jr-photo{background:transparent;color:var(--ink);padding:6px 8px;font:500 13px/1.4 "Segoe UI",sans-serif;border-radius:6px;border:1px solid transparent;margin:0;transition:background .14s}
+.jr button:not(:disabled):hover,.jr .jr-photo:hover{background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.jr .jr-item button[aria-current=true],.jr button[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--accent) 16%,transparent);font-weight:600}
+.jr button[data-journal-new],.jr .jr-empty button:first-of-type,.jr dialog>button{color:var(--on-accent);background:var(--accent);padding:7px 12px;font-weight:600}
+.jr .jr-item{display:flex;gap:2px;align-items:center;border-bottom:1px solid var(--line);padding-block:3px}
+.jr .jr-item button{flex:1;min-width:0;padding:11px 10px;text-align:start;display:grid;gap:4px}
+.jr .jr-item button strong,.jr .jr-item button span{font-size:14px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;min-width:0}
+.jr .jr-item button span{font:normal 14px/1.45 Georgia,serif;color:var(--muted)}
+.jr .jr-item input[type=checkbox]{margin:3px;width:14px;flex:none}
+.jr small{font-size:12px;color:var(--muted);font-weight:400;margin:0;text-transform:none}
+.jr .jr-calendar>div{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.jr .jr-calendar button{padding:5px 2px}
+.jr .jr-calendar button.written{text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.jr .jr-empty,.jr .jr-sheet{max-width:78ch;margin:auto;padding:0 clamp(12px,3vw,40px) 54px}
+.jr .jr-empty{margin-top:18%;text-align:center}
+.jr .jr-empty p{color:var(--muted)}
+.jr .jr-top{position:sticky;top:0;background:var(--surface);z-index:2;padding:12px 0;border-bottom:1px solid var(--line)}
+.jr .jr-top span{margin-right:auto;color:var(--muted);font-size:13px}
+.jr .jr-row input:not([type=file]){width:auto;margin:0;min-width:0;padding:5px;font-size:14px;max-width:100%}
+.jr .jr-title,.jr textarea.jr-prose{background:transparent;color:var(--ink);border:0;box-shadow:none;padding:8px 0}
+.jr .jr-title{font:normal 30px/1.25 Georgia,serif;margin:4px 0}
+.jr .jr-row.jr-commands{gap:1px;border-block:1px solid var(--line);padding:3px 0}
+.jr .jr-commands button{color:var(--muted);padding-inline:6px}
+.jr .jr-prose{font:normal 19px/1.65 Georgia,serif;min-height:32vh;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;resize:vertical;margin-bottom:12px}
+.jr .jr-prose h3{font:600 22px Georgia;color:var(--ink)}
+.jr .jr-prose blockquote{margin:8px 0;padding-left:14px;border-left:3px solid var(--accent)}
+.jr .jr-photo{cursor:pointer;position:relative;text-transform:none;color:var(--accent);font-weight:bold}
+.jr .jr-photo input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.jr .jr-photo:focus-within{outline:2px solid currentColor}
+.jr .jr-alert{position:absolute;inset:auto 12px 12px;z-index:5;background:var(--surface);color:var(--ink);border:2px solid var(--accent);padding:10px}
+.jr dialog{max-width:min(94vw,620px);max-height:80vh;overflow:auto;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:22px}
+.jr dialog::backdrop{background:#12151888}
+.jr dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.jr.focus{display:block}.jr.focus .jr-list{display:none}.jr.focus .jr-paper{height:100%}.jr.focus .jr-prose{min-height:50vh}
+@container (max-width:730px){
+ .jr .jr-list,.jr .jr-paper{grid-column:1/-1}
+ .jr:not(.has-entry) .jr-paper,.jr.has-entry .jr-list{display:none}
+ .jr .jr-list{border:none}
+}
+@media(prefers-reduced-motion:reduce){.jr button{transition:none}}
+@media(forced-colors:active){.jr button{border:1px solid ButtonText}.jr button[aria-pressed=true]{outline:2px solid Highlight}}

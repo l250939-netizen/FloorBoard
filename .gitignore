@@ -1,0 +1,15 @@
+node_modules/
+.env*
+!.env.example
+.vite/
+dist/
+out/
+*.sqlite*
+*.db*
+coverage/
+.venv/
+__pycache__/
+.floorboard-answer.json
+
+.npm-cache/
+node-compile-cache/

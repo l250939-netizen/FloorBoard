@@ -1,0 +1,22 @@
+name: Windows desktop
+on: [workflow_dispatch, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.21.0
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run verify
+      - run: npm run make -- --skip-package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-windows
+          path: out/windows/make/squirrel.windows/x64/*Setup.exe
+          if-no-files-found: error
